@@ -239,17 +239,9 @@ nav.scrolled{background:rgba(7,13,26,.88);backdrop-filter:blur(16px);border-bott
 .al-reg-leg div{display:flex;align-items:center;gap:8px}
 .al-reg-leg i{width:10px;height:10px;border-radius:3px;flex:none}
 .al-reg-leg b{margin-left:auto;color:var(--text)}
-.al-months{display:flex;align-items:flex-end;gap:14px;height:210px;padding-top:24px}
-.al-mcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
-.al-mval{font-size:.85rem;font-weight:700;color:var(--text)}
-.al-mbar{width:100%;max-width:64px;height:0;border-radius:8px 8px 3px 3px;background:var(--grad);transition:height 1.1s cubic-bezier(.2,.8,.2,1)}
-.al-in .al-mbar{height:var(--h)}
-.al-mbar.parcial{background:repeating-linear-gradient(135deg,rgba(91,156,246,.55) 0 6px,rgba(45,212,170,.55) 6px 12px)}
-.al-mlab{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;text-align:center}
-.al-mlab em{display:block;white-space:nowrap;font-style:normal;font-size:.62rem;color:var(--faint);text-transform:none;letter-spacing:0}
 .al-foot{text-align:center;margin-top:18px;font-size:.74rem;color:var(--faint)}
 @media (max-width:900px){.al-grid{grid-template-columns:1fr}.al-stats{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:520px){.al-section{padding:70px 16px}.al-stats{grid-template-columns:repeat(2,1fr)}.al-stat:last-child{grid-column:1/-1}.al-stat-n{font-size:2.1rem}.al-card{padding:18px 16px}.al-months{gap:8px}.al-donut{width:130px;height:130px}}
+@media (max-width:520px){.al-section{padding:70px 16px}.al-stats{grid-template-columns:repeat(2,1fr)}.al-stat:last-child{grid-column:1/-1}.al-stat-n{font-size:2.1rem}.al-card{padding:18px 16px}.al-donut{width:130px;height:130px}}
 @media (prefers-reduced-motion:reduce){.al-in .al-ping,.al-in .al-map path{animation:none}.al-fill,.al-mbar,.al-donut circle{transition:none}}
 </style>
 </head>
@@ -421,10 +413,6 @@ nav.scrolled{background:rgba(7,13,26,.88);backdrop-filter:blur(16px);border-bott
       </div>
     </div>
 
-    <div class="al-card al-months-card">
-      <div class="al-card-title">Novos atendimentos por mês</div>
-      <div id="al-months" class="al-months"></div>
-    </div>
     <p class="al-foot" id="al-foot">Números consolidados por estado, sem nenhum dado pessoal.</p>
   </div>
 </section>
@@ -663,21 +651,7 @@ reveals.forEach(el => observer.observe(el));
       d.appendChild(i);d.appendChild(s);d.appendChild(b);leg.appendChild(d);
     });
   }
-  function renderMeses(){
-    var wrap=$('al-months');wrap.innerHTML='';
-    var chaves=Object.keys(DATA.meses||{}).sort();
-    var max=1;chaves.forEach(function(k){if(DATA.meses[k]>max)max=DATA.meses[k];});
-    var agora=new Date(),mesAtual=agora.getFullYear()+'-'+String(agora.getMonth()+1).padStart(2,'0');
-    chaves.forEach(function(k){
-      var n=DATA.meses[k],parcial=k===mesAtual,col=document.createElement('div');col.className='al-mcol';
-      var v=document.createElement('div');v.className='al-mval';v.textContent=n;
-      var bar=document.createElement('div');bar.className='al-mbar'+(parcial?' parcial':'');bar.style.setProperty('--h',Math.max(4,n*100/max*0.78).toFixed(1)+'%');
-      var l=document.createElement('div');l.className='al-mlab';l.textContent=MESES[+k.slice(5)-1];
-      if(parcial){var em=document.createElement('em');em.textContent='em andamento';l.appendChild(em);}
-      col.appendChild(v);col.appendChild(bar);col.appendChild(l);wrap.appendChild(col);
-    });
-  }
-  function renderTudo(){renderNumeros();renderMapa();renderRanking();renderRegioes();renderMeses();$('al-foot').textContent='Números consolidados por estado, sem nenhum dado pessoal. Atualizado em '+ATUALIZADO+'.';}
+  function renderTudo(){renderNumeros();renderMapa();renderRanking();renderRegioes();$('al-foot').textContent='Números consolidados por estado, sem nenhum dado pessoal. Atualizado em '+ATUALIZADO+'.';}
   function animarEntrada(){
     var sec=$('alcance');if(!sec||jaAnimou)return;
     jaAnimou=true;sec.classList.add('al-in');contar();
