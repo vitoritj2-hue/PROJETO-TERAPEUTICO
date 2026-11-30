@@ -44,9 +44,13 @@
   --teal:#2dd4aa;
   --gold:#e8c97a;
   --text:#eef2ff;
-  --muted:#8898bb;
-  --faint:#4a5a7a;
+  --muted:#a7b4d1;
+  --faint:#8190b0;
   --grad:linear-gradient(135deg,#5b9cf6,#2dd4aa);
+  --on-primary:#070d1a;
+  --error:#ff9b8a;
+  --success:var(--teal);
+  --warning:var(--gold);
 }
 html{scroll-behavior:smooth}
 body{font-family:'DM Sans',sans-serif;background:var(--night);color:var(--text);overflow-x:hidden;line-height:1.6}
@@ -73,7 +77,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .hero-title em{font-style:italic;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .hero-sub{font-size:1.05rem;color:var(--muted);font-weight:300;max-width:520px;margin:0 auto 44px;line-height:1.75;animation:fadeDown .9s .3s cubic-bezier(.22,1,.36,1) both}
 .hero-cta{animation:fadeDown .9s .4s cubic-bezier(.22,1,.36,1) both;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.btn-main{display:inline-flex;align-items:center;gap:10px;padding:16px 36px;border-radius:50px;background:var(--grad);color:#fff;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:600;text-decoration:none;letter-spacing:.01em;box-shadow:0 8px 40px rgba(45,212,170,.25);transition:all .3s;border:none;cursor:pointer}
+.btn-main{display:inline-flex;align-items:center;gap:10px;padding:16px 36px;border-radius:50px;background:var(--grad);color:var(--on-primary);font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:600;text-decoration:none;letter-spacing:.01em;box-shadow:0 8px 40px rgba(45,212,170,.25);transition:all .3s;border:none;cursor:pointer}
 .btn-main:hover{transform:translateY(-2px);box-shadow:0 14px 50px rgba(45,212,170,.35)}
 .btn-main svg{transition:transform .3s}
 .btn-main:hover svg{transform:translateX(4px)}
@@ -196,7 +200,7 @@ nav.scrolled{background:rgba(7,13,26,.88);backdrop-filter:blur(16px);border-bott
 .nav-links{display:flex;align-items:center;gap:32px}
 .nav-link{font-size:.82rem;color:var(--muted);text-decoration:none;font-weight:500;transition:color .2s}
 .nav-link:hover{color:var(--text)}
-.nav-cta{display:inline-flex;align-items:center;gap:8px;padding:8px 22px;border-radius:50px;background:var(--grad);color:#fff;font-size:.82rem;font-weight:600;text-decoration:none;transition:all .3s;box-shadow:0 4px 20px rgba(45,212,170,.2)}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;padding:8px 22px;border-radius:50px;background:var(--grad);color:var(--on-primary);font-size:.82rem;font-weight:600;text-decoration:none;transition:all .3s;box-shadow:0 4px 20px rgba(45,212,170,.2)}
 .nav-cta:hover{box-shadow:0 8px 28px rgba(45,212,170,.3);transform:translateY(-1px)}
 @media(max-width:640px){.nav-links{display:none}.nav-cta{display:none}}
 /* ── Alcance / mapa do Brasil ── */
