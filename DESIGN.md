@@ -54,6 +54,6 @@ Sem brilhos desfocados, ruído ou vidro decorativo.
 imagem de capa, desligado quando o usuário pede menos movimento. Capturas da ficha só com dados fictícios.
 
 ## Movimento
-Abertura com a logo flutuando, halo e anéis pulsando e pontos de luz subindo; entrada em sequência; seções surgem na rolagem;
+Abertura com a logo flutuando, halo e anéis pulsando; entrada em sequência; seções surgem na rolagem;
 barra de progresso; brilho no botão principal. Tudo desligado quando o aparelho pede menos movimento.
 Esses efeitos são exceção à regra de não usar brilhos decorativos.

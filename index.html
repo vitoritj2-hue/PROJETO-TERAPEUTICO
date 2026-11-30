@@ -230,9 +230,6 @@ footer{border-top:1px solid var(--border);padding:48px 0;font-size:.875rem;color
 .halo,.ring{position:absolute;border-radius:50%;pointer-events:none}
 .halo{inset:-18%;background:radial-gradient(circle,rgba(91,156,246,.38),rgba(45,212,170,.18) 42%,transparent 70%)}
 .ring{inset:4%;border:1.5px solid rgba(45,212,170,.55);opacity:0}
-.sparks{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.sparks i{position:absolute;bottom:-12px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px 3px rgba(45,212,170,.7);opacity:0}
-.sparks i:nth-child(even){background:var(--blue);box-shadow:0 0 12px 3px rgba(91,156,246,.7)}
 .progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--grad);transform-origin:left;transform:scaleX(0);z-index:150}
 @media(prefers-reduced-motion:no-preference){
   .logo-stage{animation:logoIn 1.3s cubic-bezier(.2,1.3,.35,1) both}
@@ -240,7 +237,6 @@ footer{border-top:1px solid var(--border);padding:48px 0;font-size:.875rem;color
   .halo{animation:breathe 5s ease-in-out infinite}
   .ring{animation:ripple 4.5s 1s ease-out infinite}
   .ring.r2{animation-delay:3.25s}
-  .sparks i{animation:rise linear infinite}
   .hero h1,.hero .lead,.hero .actions,.hero .facts{animation:up .9s cubic-bezier(.22,1,.36,1) both}
   .hero h1{animation-delay:.35s}.hero .lead{animation-delay:.55s}.hero .actions{animation-delay:.75s}.hero .facts{animation-delay:.95s}
   .btn-main{position:relative;overflow:hidden;isolation:isolate}
@@ -267,7 +263,6 @@ footer{border-top:1px solid var(--border);padding:48px 0;font-size:.875rem;color
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 @keyframes breathe{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.1)}}
 @keyframes ripple{0%{opacity:.8;transform:scale(.75)}100%{opacity:0;transform:scale(1.55)}}
-@keyframes rise{0%{opacity:0;transform:translate(0,0)}15%{opacity:.8}80%{opacity:.4}100%{opacity:0;transform:translate(30px,-760px)}}
 @keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 @keyframes shine{0%{left:-60%}35%,100%{left:130%}}
 @keyframes flow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
@@ -294,7 +289,6 @@ footer{border-top:1px solid var(--border);padding:48px 0;font-size:.875rem;color
 <header class="hero">
   <video class="hero-video" autoplay muted loop playsinline preload="metadata" disablepictureinpicture poster="video-fundo-poster.jpg" aria-hidden="true"><source src="video-fundo.mp4" type="video/mp4"></video>
   <div class="hero-shade"></div>
-  <div class="sparks" aria-hidden="true"></div>
   <div class="wrap">
     <div class="logo-stage"><span class="halo" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span><img class="hero-logo" src="assets/logo-grande.png" alt="Logo do Projeto Transformar"></div>
     <h1>Terapia online com abordagem cristã, por R$&nbsp;35 a sessão</h1>
@@ -491,9 +485,6 @@ window.addEventListener('scroll',prog,{passive:true});prog();
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){
   document.querySelector('.hero-video').pause();
 }else{
-  const sp=document.querySelector('.sparks');
-  for(let i=0;i<22;i++){const p=document.createElement('i'),t=3+Math.random()*4;
-    p.style.cssText='left:'+Math.random()*100+'%;width:'+t+'px;height:'+t+'px;animation-duration:'+(7+Math.random()*9)+'s;animation-delay:-'+Math.random()*14+'s';sp.appendChild(p);}
   if('IntersectionObserver' in window){
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.12});
     const mark=(sel,extra)=>document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('rv');if(extra)el.classList.add(extra);el.style.setProperty('--d',(i%4)*.12+'s');io.observe(el);});
