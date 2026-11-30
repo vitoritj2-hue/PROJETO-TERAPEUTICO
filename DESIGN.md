@@ -45,6 +45,7 @@ Sem brilhos desfocados, ruído ou vidro decorativo.
 - Cards: só quando agrupam uma escolha ou dado. Alinhamento à esquerda por padrão.
 - Navegação: fixa; no celular mantém o botão de inscrição visível.
 - Rodapé: contato, Instagram e aviso do CVV (188).
+- Imagens ficam em assets/ (sem base64 no HTML).
 
 ## Imagens e ícones
 Ícones de linha (traço 1.8), um só estilo, sem emoji. Foto real do idealizador. Vídeo no topo com
