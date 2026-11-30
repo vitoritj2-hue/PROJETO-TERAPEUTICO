@@ -52,3 +52,8 @@ Sem brilhos desfocados, ruído ou vidro decorativo.
 ## Imagens e ícones
 Ícones de linha (traço 1.8), um só estilo, sem emoji. Foto real do idealizador. Vídeo no topo com
 imagem de capa, desligado quando o usuário pede menos movimento. Capturas da ficha só com dados fictícios.
+
+## Movimento
+Abertura com a logo flutuando, halo e anéis pulsando e pontos de luz subindo; entrada em sequência; seções surgem na rolagem;
+barra de progresso; brilho no botão principal. Tudo desligado quando o aparelho pede menos movimento.
+Esses efeitos são exceção à regra de não usar brilhos decorativos.
