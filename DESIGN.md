@@ -42,8 +42,10 @@ Sem brilhos desfocados, ruído ou vidro decorativo.
 - Foco visível em tudo: contorno 2px --teal, afastado 3px.
 - Links: --blue, sublinhados dentro de texto.
 - Campos (se houver): fundo --night, contorno --border2, raio 8.
-- Cards: só quando agrupam uma escolha ou dado. Alinhamento à esquerda por padrão.
-- Navegação: fixa; no celular mantém o botão de inscrição visível.
+- Cards: só quando agrupam uma escolha ou dado. Alinhamento à esquerda por padrão, exceto abertura e Instagram.
+- Navegação: fixa, com atalho do Instagram e sem botão de inscrição (ele já está na abertura).
+- Abertura: centralizada, com a logo grande como elemento principal.
+- Bloco do Instagram: manter, com o degradê do Instagram (exceção às regras de degradê).
 - Rodapé: contato, Instagram e aviso do CVV (188).
 - Imagens ficam em assets/ (sem base64 no HTML).
 

@@ -62,14 +62,13 @@ nav.scrolled{background:rgba(7,13,26,.96);border-bottom-color:var(--border)}
 .brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-family:var(--serif);font-size:1.25rem}
 .brand img{width:36px;height:36px;object-fit:contain}
 .nav-links{display:flex;align-items:center;gap:28px}
-.nav-links a:not(.btn){color:var(--muted);text-decoration:none;font-size:.875rem;font-weight:500;padding:10px 0}
-.nav-links a:not(.btn):hover{color:var(--text)}
+.nav-links a:not(.nav-ig){color:var(--muted);text-decoration:none;font-size:.875rem;font-weight:500;padding:10px 0}
+.nav-links a:not(.nav-ig):hover{color:var(--text)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 28px;border-radius:999px;font-weight:600;text-decoration:none;text-align:center;line-height:1.3;transition:transform .2s,border-color .2s}
 .btn:hover{transform:translateY(-1px)}
 .btn-main{background:var(--grad);color:var(--on-primary)}
 .btn-ghost{border:1px solid var(--border2);color:var(--text)}
 .btn-ghost:hover{border-color:var(--teal)}
-.btn-sm{min-height:44px;padding:8px 20px;font-size:.875rem}
 
 .hero{position:relative;min-height:min(92vh,820px);display:flex;align-items:center;padding:128px 0 72px;overflow:hidden}
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -183,7 +182,7 @@ footer{border-top:1px solid var(--border);padding:48px 0;font-size:.875rem;color
   .split,.founder{grid-template-columns:1fr;gap:40px}
   .sticky{position:static}
   .founder img{max-width:340px}
-  .nav-links a:not(.btn){display:none}
+  .nav-links a:not(.nav-ig){display:none}
 }
 @media(max-width:640px){
   section{padding:64px 0}
@@ -196,6 +195,35 @@ footer{border-top:1px solid var(--border);padding:48px 0;font-size:.875rem;color
   .brand span{display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-video{display:none}.btn,nav{transition:none}.btn:hover{transform:none}}
+/* ── INSTAGRAM ── */
+.ig-section{position:relative;z-index:1;padding:80px 24px;overflow:hidden}
+.ig-section::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(131,58,180,.08),rgba(253,29,29,.05),rgba(252,176,69,.06));pointer-events:none}
+.ig-inner{max-width:680px;margin:0 auto;text-align:center}
+.ig-icon-wrap{width:72px;height:72px;border-radius:20px;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;box-shadow:0 8px 32px rgba(131,58,180,.35);position:relative}
+.ig-icon-wrap::after{content:'';position:absolute;inset:-2px;border-radius:22px;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);z-index:-1;filter:blur(10px);opacity:.5}
+.ig-handle{font-size:.875rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.ig-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:300;line-height:1.2;margin-bottom:14px}
+.ig-sub{font-size:.9rem;color:var(--muted);line-height:1.8;margin-bottom:32px;max-width:460px;margin-left:auto;margin-right:auto}
+.ig-btn{display:inline-flex;align-items:center;gap:12px;padding:15px 32px;border-radius:50px;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);color:#fff;font-size:.9rem;font-weight:600;text-decoration:none;box-shadow:0 8px 32px rgba(131,58,180,.3);transition:all .35s;letter-spacing:.02em}
+.ig-btn:hover{transform:translateY(-3px);box-shadow:0 16px 48px rgba(131,58,180,.45)}
+.ig-btn svg{flex-shrink:0}
+.nav-ig{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);display:flex;align-items:center;justify-content:center;transition:all .3s;flex-shrink:0}
+.nav-ig:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(131,58,180,.4)}
+.footer-ig{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border-radius:50px;background:linear-gradient(135deg,rgba(131,58,180,.12),rgba(253,29,29,.08),rgba(252,176,69,.1));border:1px solid rgba(131,58,180,.25);color:var(--muted);font-size:.78rem;text-decoration:none;margin-top:16px;transition:all .3s}
+.footer-ig:hover{color:var(--text);border-color:rgba(131,58,180,.5);box-shadow:0 4px 20px rgba(131,58,180,.2)}
+
+/* ── ABERTURA CENTRALIZADA ── */
+.hero{text-align:center}
+.hero-shade{background:linear-gradient(180deg,rgba(7,13,26,.7),rgba(7,13,26,.8) 60%,var(--night))}
+.hero-logo{display:block;width:clamp(200px,32vh,300px);height:auto;margin:0 auto 20px;filter:drop-shadow(0 0 40px rgba(91,156,246,.35))}
+.hero h1{max-width:26ch;margin-inline:auto;margin-bottom:16px;font-size:clamp(2.25rem,4vw,3.25rem)}
+.hero{padding-top:88px}
+.hero .lead{margin-bottom:24px}
+.hero .lead{margin-inline:auto}
+.hero .actions,.facts{justify-content:center}
+.nav-ig{width:44px;height:44px;border-radius:12px}
+.nav-ig svg{width:20px;height:20px}
+@media(max-width:640px){.hero{padding-top:88px}.nav-in{justify-content:flex-end}.nav-in .brand{display:none}}
 </style>
 </head>
 <body>
@@ -209,7 +237,7 @@ footer{border-top:1px solid var(--border);padding:48px 0;font-size:.875rem;color
       <a href="#valor">Valor</a>
       <a href="#sobre">Sobre</a>
       <a href="#duvidas">Dúvidas</a>
-      <a class="btn btn-main btn-sm" href="https://fichas-atualizado.vercel.app/">Escolher meu terapeuta</a>
+      <a class="nav-ig" href="https://www.instagram.com/projetoterapeuticotransformar?igsh=MWFsNmpzNWd2Y20wag==" target="_blank" rel="noopener" aria-label="Instagram do projeto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg></a>
     </div>
   </div>
 </nav>
@@ -219,6 +247,7 @@ footer{border-top:1px solid var(--border);padding:48px 0;font-size:.875rem;color
   <video class="hero-video" autoplay muted loop playsinline preload="metadata" disablepictureinpicture poster="video-fundo-poster.jpg" aria-hidden="true"><source src="video-fundo.mp4" type="video/mp4"></video>
   <div class="hero-shade"></div>
   <div class="wrap">
+    <img class="hero-logo" src="assets/logo-grande.png" alt="Logo do Projeto Transformar">
     <h1>Terapia online com abordagem cristã, por R$&nbsp;35 a sessão</h1>
     <p class="lead">Um projeto social para adultos, crianças e casais. Você conhece os terapeutas e escolhe quem vai te atender.</p>
     <div class="actions">
@@ -359,6 +388,22 @@ footer{border-top:1px solid var(--border);padding:48px 0;font-size:.875rem;color
     <details><summary>O horário que eu marcar já está confirmado?</summary><p>Ainda não. Ele indica sua preferência, e a confirmação é combinada com o terapeuta.</p></details>
     <details><summary>O que a ficha pergunta?</summary><p>Varia conforme a modalidade. Inclui dados de identificação e contato, informações sobre saúde emocional e o que motivou a busca. Nas fichas de adulto e infantil há também perguntas sobre religião, renda familiar e auxílios.</p></details>
     <details><summary>Para que minhas informações são usadas?</summary><p>No consentimento da ficha, você autoriza o uso para atendimento terapêutico e social, conforme normas éticas e legais. Em caso de dúvida, <a href="https://wa.me/5553993362541" target="_blank" rel="noopener">fale com o suporte</a> antes de enviar.</p></details>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="ig-section">
+  <div class="ig-inner">
+    <div class="ig-icon-wrap">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg>
+    </div>
+    <p class="ig-handle">@projetoterapeuticotransformar</p>
+    <h2 class="ig-title">Acompanhe nossa<br>jornada de <em style="font-style:italic;background:linear-gradient(135deg,#c86dd7,#fd6b6b);-webkit-background-clip:text;-webkit-text-fill-color:transparent">transformação</em></h2>
+    <p class="ig-sub">Conteúdo sobre saúde emocional, fé, relacionamentos e bem-estar. Fique por dentro das novidades do projeto e de como cuidamos de quem nos procura.</p>
+    <a href="https://www.instagram.com/projetoterapeuticotransformar?igsh=MWFsNmpzNWd2Y20wag==" target="_blank" rel="noopener" class="ig-btn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg>
+      Seguir no Instagram
+    </a>
   </div>
 </section>
 
